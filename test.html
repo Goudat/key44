@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>test</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+/* ✅ الهواتف الصغيرة */
+@media (max-width: 600px) {
+  #display {
+    font-size: 1.0rem;
+  }
+  .control-row{
+    width: 500px;
+    gap: 5px;
+  }
+   button{
+    width: 15px;
+    gap: 5px;
+  }
+
+
+  .key {
+    font-size: 0.8rem;
+    padding: 8px;
+    width: 30px;
+  }
+}
+
+@media screen and (max-width: 620px){
+  body{
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+      .keyboard {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+      max-width: 300px;
+      margin: auto;
+    }
+    .key {
+      padding: 3px;
+      font-size: 12px;
+      text-align: center;
+      border-radius: 8px;
+      user-select: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      touch-action: manipulation;
+      width: 20px;
+    }
+
+    #display {
+
+    text-align: center;
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+      min-width: 15px;
+      width: 300px;
+      flex: 0 0 auto;
+      font-weight: bold;
+       background-color: rgb(214, 214, 214);
+      color: #000;
+      box-shadow: 5px 5px 10px #474347, -5px -5px 10px #fff;
+      }
+      .container{
+
+        margin-top: 60%;
+        
+      }
+    }
+
+
+  </style>
+</head>
+<body>
+<div class="container">
+        <!-- <h2>Noir/English keyboard</h2> -->
+        <textarea id="display" rows="3" placeholder="Start writing..."></textarea>
+          <!-- ✅ حقل إدخال الترجمة -->
+        <!-- <input type="text" id="inputText" rows="3" placeholder="أدخل نص للترجمة من الإنجليزية إلى نوير"> -->
+    
+    
+        <!-- ✅ زر الإعدادات -->
+    <!-- <button class="settings-button" onclick="openSettings()">⚙️</button> -->
+    
+    <!-- ✅ نافذة الإعدادات -->
+    <div id="settingsModal" class="settings-modal">
+      <h3>⚙️ Setiings </h3>
+    
+      <div class="settings-group">
+        <label for="themeToggle">الوضع الليلي / النهاري:</label>
+        <select id="themeToggle" onchange="applySettings()">
+          <option value="light">Morning</option>
+          <option value="dark">Nighting</option>
+        </select>
+      </div>
+    
+      <div class="settings-group">
+        <label for="bgColor">Background Color </label>
+        <input type="color" id="bgColor" onchange="applySettings()" />
+      </div>
+    
+      <div class="settings-group">
+        <label for="textColor"> Font Color</label>
+        <input type="color" id="textColor" onchange="applySettings()" />
+      </div>
+
+        <label for="fontFamily">Type of font</label>
+        <select id="fontFamily" onchange="applySettings()">
+          <option value="sans-serif">Sans-serif (Defulte)</option>
+          <option value="Arial">Arial</option>
+          <option value="Courier New">Courier New</option>
+          <option value="Times New Roman">Times New Roman</option>
+          <option value="Georgia">Georgia</option>
+          <option value="Tahoma">Tahoma</option>
+          <option value="Verdana">Verdana</option>
+          <option value="Trebuchet MS">Trebuchet MS</option>
+          <option value="Comic Sans MS">Comic Sans MS</option>
+          <option value="Impact">Impact</option>
+          <option value="Lucida Console">Lucida Console</option>
+          <option value="Lucida Sans Unicode">Lucida Sans Unicode</option>
+          <option value="Segoe UI">Segoe UI</option>
+        </select>
+  
+
+        <label>
+           <input type="checkbox" id="boldToggle" onchange="applyFont()" /> Bold 
+        </label>
+        <label>
+           <input type="checkbox" id="italicToggle" onchange="applyFont()" /> Italic
+        </label>
+    
+
+    
+      <div class="settings-group">
+        <label for="fontSize">Font Sizث</label>
+        <input type="range" id="fontSize" min="12" max="32" value="15" onchange="applySettings()" />
+      </div>
+
+      <div class="settings-group">
+  <label for="keyboardScale">Keyboard Size</label>
+  <input type="range" id="keyboardScale" min="0.7" max="1.5" step="0.1" value="1" onchange="applyKeyboardSize()" />
+</div>
+
+    
+      <div class="settings-group">
+        <label for="buttonStyle"> Button </label>
+        <select id="buttonStyle" onchange="applySettings()">
+          <option value="rounded">مستدير</option>
+          <option value="square">مربع</option>
+        </select>
+
+      </div>
+    
+      <button class="close-btn" onclick="closeSettings()">Close</button>
+    </div>
+    
+    
+        <div class="control-row">
+          <button onclick="switchLanguage()">🌐  </button>
+          <button onclick="toggleSymbols()">🔣 </button>
+          <button onclick="toggleEmojis()">😄 </button>
+          <button onclick="translateText()">🗣️ </button>
+          <button class="settings-button" onclick="openSettings()">⚙️</button>
+          <button onclick="clearText()">🧹🗑️ </button>
+          <button onclick="deleteLastChar()">⌫  </button>
+          <button onclick="translateToNuer()">EN ➜ NU</button>
+          <button onclick="translateToEnglish()">NU ➜ EN</button>
+        </div>
+        <div id="keyboard"></div>
+  </div>
+
+<script src="test.js"></script>
+
+</body>
+</html>
